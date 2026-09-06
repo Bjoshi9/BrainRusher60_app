@@ -1,0 +1,69 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="52dp"
+    android:viewportWidth="320"
+    android:viewportHeight="52">
+
+    <!-- Main brush stroke -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="
+            M8,18
+            C22,16 35,17 49,15
+            C72,12 94,16 116,14
+            C139,12 159,15 181,13
+            C205,11 224,15 247,13
+            C267,12 286,15 308,13
+            L313,20
+            C299,23 288,21 275,24
+            C252,28 232,25 210,27
+            C186,30 166,26 143,29
+            C119,31 98,27 76,30
+            C54,33 35,28 17,31
+            L8,18
+            Z" />
+
+    <!-- Upper brush texture -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="
+            M17,16
+            C39,11 61,15 82,12
+            C105,9 127,13 149,11
+            C171,9 193,12 215,10
+            C238,9 264,13 300,10
+            L308,15
+            C282,17 257,16 234,18
+            C210,20 188,17 165,20
+            C142,22 119,18 96,21
+            C72,23 48,19 25,23
+            Z" />
+
+    <!-- Lower brush texture -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="
+            M12,31
+            C34,28 55,32 77,29
+            C99,26 121,31 144,28
+            C167,25 188,30 211,26
+            C234,23 258,27 282,23
+            C292,22 302,23 310,22
+            L304,30
+            C285,32 266,30 247,34
+            C224,38 203,32 181,36
+            C158,39 137,34 114,38
+            C92,41 70,35 48,39
+            C33,41 21,37 13,39
+            Z" />
+
+    <!-- Small dry-brush fragments -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="
+            M4,24 L19,21 L15,25 L2,28 Z
+            M23,39 L42,36 L37,40 L20,43 Z
+            M279,32 L316,28 L311,33 L286,36 Z
+            M292,16 L319,14 L314,18 L298,20 Z" />
+
+</vector>
