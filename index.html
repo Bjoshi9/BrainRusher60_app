@@ -35,10 +35,13 @@
         window.logGameRestarted = function(mode, attemptNumber, previousOutcome, previousFailureReason, hasFailureReason, previousReached, previousElapsedMs) {};
         window.logModeSelected = function(mode) {};
         window.logHintShown = function(mode, target) {};
+        window.logNotificationTapped = function(platform, appVersion) {};
+        window.logSessionEnded = function(durationMs) {};
+        window.setUserId = function(userId) {};
 
         if (window.ENABLE_ANALYTICS) {
             import("https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js").then(({ initializeApp }) => {
-                import("https://www.gstatic.com/firebasejs/10.9.0/firebase-analytics.js").then(({ getAnalytics, logEvent }) => {
+                import("https://www.gstatic.com/firebasejs/10.9.0/firebase-analytics.js").then(({ getAnalytics, logEvent, setUserId }) => {
                     const firebaseConfig = {
                         apiKey: "AIzaSyDoct5l7ykNvF5yI8UBC7xvU0Yd-swQyr0",
                         authDomain: "brainrusher60.firebaseapp.com",
@@ -117,6 +120,23 @@
                         logEvent(analytics, 'hint_shown', {
                             mode: mode,
                             target: target
+                        });
+                    };
+
+                    window.setUserId = function(userId) {
+                        setUserId(analytics, userId);
+                    };
+
+                    window.logNotificationTapped = function(platform, appVersion) {
+                        logEvent(analytics, 'notification_tapped', {
+                            platform: platform,
+                            app_version: appVersion
+                        });
+                    };
+
+                    window.logSessionEnded = function(durationMs) {
+                        logEvent(analytics, 'session_ended', {
+                            duration_ms: durationMs
                         });
                     };
                 });
