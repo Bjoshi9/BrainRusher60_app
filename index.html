@@ -26,22 +26,26 @@
     </svg>
     <script type="module">
         window.ENABLE_ANALYTICS = true; // Replaced by CI during deployment
+        window._brAnalyticsQueue = [];
 
-        // Define NoOp fallback functions to prevent Wasm crashes when analytics is disabled
-        window.logSessionStarted = function(platform, appVersion) {};
-        window.logGameStarted = function(mode, attemptNumber, platform, appVersion) {};
-        window.logGameFailed = function(mode, attemptNumber, reason, reached, expected, elapsedMs, tapped, hasTapped) {};
-        window.logGameCompleted = function(mode, attemptNumber, elapsedMs, targetsCompleted, isNewBest) {};
-        window.logGameRestarted = function(mode, attemptNumber, previousOutcome, previousFailureReason, hasFailureReason, previousReached, previousElapsedMs) {};
-        window.logModeSelected = function(mode) {};
-        window.logHintShown = function(mode, target) {};
-        window.logNotificationTapped = function(platform, appVersion) {};
-        window.logSessionEnded = function(durationMs) {};
-        window.setUserId = function(userId) {};
+        // Queue early calls while Firebase Analytics loads asynchronously; remain NoOp when disabled
+        const analyticsStubNames = [
+            'logSessionStarted', 'logGameStarted', 'logGameFailed',
+            'logGameCompleted', 'logGameRestarted', 'logModeSelected',
+            'logHintShown', 'logNotificationTapped', 'logSessionEnded',
+            'logScreenView', 'setUserId', 'setUserProperty'
+        ];
+        for (const name of analyticsStubNames) {
+            window[name] = function(...args) {
+                if (window.ENABLE_ANALYTICS) {
+                    window._brAnalyticsQueue.push([name, args]);
+                }
+            };
+        }
 
         if (window.ENABLE_ANALYTICS) {
             import("https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js").then(({ initializeApp }) => {
-                import("https://www.gstatic.com/firebasejs/10.9.0/firebase-analytics.js").then(({ getAnalytics, logEvent, setUserId }) => {
+                import("https://www.gstatic.com/firebasejs/10.9.0/firebase-analytics.js").then(({ getAnalytics, logEvent, setUserId, setUserProperties }) => {
                     const firebaseConfig = {
                         apiKey: "AIzaSyDoct5l7ykNvF5yI8UBC7xvU0Yd-swQyr0",
                         authDomain: "brainrusher60.firebaseapp.com",
@@ -127,6 +131,10 @@
                         setUserId(analytics, userId);
                     };
 
+                    window.setUserProperty = function(name, value) {
+                        setUserProperties(analytics, { [name]: value });
+                    };
+
                     window.logNotificationTapped = function(platform, appVersion) {
                         logEvent(analytics, 'notification_tapped', {
                             platform: platform,
@@ -139,6 +147,20 @@
                             duration_ms: durationMs
                         });
                     };
+
+                    window.logScreenView = function(screenName) {
+                        logEvent(analytics, 'screen_view', {
+                            firebase_screen: screenName,
+                            firebase_screen_class: 'WebCanvas'
+                        });
+                    };
+
+                    const queued = window._brAnalyticsQueue.splice(0);
+                    for (const [fnName, args] of queued) {
+                        if (typeof window[fnName] === 'function') {
+                            window[fnName](...args);
+                        }
+                    }
                 });
             });
         }
