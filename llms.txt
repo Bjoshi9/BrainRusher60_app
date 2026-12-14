@@ -1,0 +1,24 @@
+# Brain Rusher 60
+
+> A fast visual-search and reaction game: find the required number on a 60-number board, tap it, and immediately find the next one.
+
+## About
+
+Brain Rusher 60 is a minimalist, low-latency number-sequence game built with Kotlin Multiplatform and Compose Multiplatform (WebAssembly). Players scan a randomized 60-number grid and tap targets in sequence as quickly as possible.
+
+## Game Modes
+
+- **Classic 60**: Tap numbers 1 through 60 in ascending order.
+- **Reverse 60**: Tap numbers 60 down to 1 in descending order.
+
+## Key Links
+
+- [Web App](https://bjoshi9.github.io/BrainRusher60_app/): Play free in any modern desktop or mobile browser.
+- [Google Play Store](https://play.google.com/store/apps/details?id=nidya.brijesh.brainrusher60): Native Android app.
+
+## Features
+
+- **Instant Replay**: No menus or clutter blocking the core loop.
+- **Precision Timing**: Monotonic elapsed-time measurement; completion time is your primary score.
+- **Personal Bests**: Local best-time tracking per mode.
+- **Cross-Platform**: Runs in WebAssembly browsers and natively on Android.
