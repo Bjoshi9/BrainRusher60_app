@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Rusher 60 — Play Free on Web &amp; Android</title>
+    <meta name="description" content="Find and tap 1 to 60 on a shuffled grid as fast as you can. Play Brain Rusher 60 instantly in your browser or download on Google Play.">
+    <meta name="theme-color" content="#1A1D27">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bjoshi9.github.io/BrainRusher60_app/links.html">
+    <meta property="og:title" content="Brain Rusher 60 — Play Free on Web &amp; Android">
+    <meta property="og:description" content="Tap 1 → 60 as fast as you can. Play instantly in your browser or download the Android app.">
+    <meta property="og:image" content="https://bjoshi9.github.io/BrainRusher60_app/logo.png">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        :root {
+            --bg: #1A1D27;
+            --surface: #2A2E3B;
+            --surface-hover: #323747;
+            --purple: #7C3AED;
+            --purple-glow: rgba(124, 58, 237, 0.35);
+            --teal: #00D4A3;
+            --yellow: #FFB100;
+            --blue: #3A86FF;
+            --red: #FF4D6D;
+            --text: #FFFFFF;
+            --muted: #A1A6B3;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100dvh;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.22), transparent 55%),
+                radial-gradient(circle at 85% 90%, rgba(0, 212, 163, 0.12), transparent 45%),
+                var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(42, 46, 59, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 32px 24px 28px;
+            backdrop-filter: blur(16px);
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .logo {
+            width: 88px;
+            height: 88px;
+            border-radius: 22px;
+            object-fit: cover;
+            margin: 0 auto 16px;
+            display: block;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .tagline {
+            font-size: 0.96rem;
+            color: var(--muted);
+            line-height: 1.45;
+            margin-bottom: 20px;
+        }
+
+        .tagline strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .modes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 26px;
+        }
+
+        .pill {
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .pill--classic { border-color: rgba(124, 58, 237, 0.5); }
+        .pill--reverse { border-color: rgba(255, 177, 0, 0.5); }
+        .pill--sprint  { border-color: rgba(58, 134, 255, 0.5); }
+        .pill--flow    { border-color: rgba(0, 212, 163, 0.5); }
+        .pill--battle  { border-color: rgba(255, 77, 109, 0.5); }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 18px;
+            text-decoration: none;
+            color: var(--text);
+            text-align: left;
+            transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn--primary {
+            background: linear-gradient(135deg, var(--purple), #6D28D9);
+            box-shadow: 0 10px 26px var(--purple-glow);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .btn--primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 32px rgba(124, 58, 237, 0.45);
+        }
+
+        .btn--secondary {
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .btn--secondary:hover {
+            background: var(--surface-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn__left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .btn__icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .btn--secondary .btn__icon {
+            background: rgba(0, 212, 163, 0.14);
+            color: var(--teal);
+        }
+
+        .btn__title {
+            display: block;
+            font-size: 1.02rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .btn__sub {
+            display: block;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.82);
+            margin-top: 2px;
+        }
+
+        .btn--secondary .btn__sub {
+            color: var(--muted);
+        }
+
+        .btn__arrow {
+            font-size: 1.15rem;
+            opacity: 0.85;
+            flex-shrink: 0;
+        }
+
+        .footer-note {
+            margin-top: 22px;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <img class="logo" src="logo.png" alt="Brain Rusher 60 icon">
+        <h1>Brain Rusher 60</h1>
+        <p class="tagline">
+            <strong>Find 1 → 60 as fast as you can.</strong><br>
+            No login. No clutter. ~60 seconds a round.
+        </p>
+
+        <div class="modes" aria-label="Game modes">
+            <span class="pill pill--classic">Classic 60</span>
+            <span class="pill pill--reverse">Reverse 60</span>
+            <span class="pill pill--sprint">Sprint 30</span>
+            <span class="pill pill--flow">Flow</span>
+            <span class="pill pill--battle">1v1 Battle</span>
+        </div>
+
+        <div class="actions">
+            <a class="btn btn--primary" href="https://bjoshi9.github.io/BrainRusher60_app/">
+                <span class="btn__left">
+                    <span class="btn__icon" aria-hidden="true">🌐</span>
+                    <span>
+                        <span class="btn__title">Play Instantly in Browser</span>
+                        <span class="btn__sub">iPhone • Android • Desktop • No Download</span>
+                    </span>
+                </span>
+                <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a class="btn btn--secondary" href="https://play.google.com/store/apps/details?id=nidya.brijesh.brainrusher60" target="_blank" rel="noopener">
+                <span class="btn__left">
+                    <span class="btn__icon" aria-hidden="true">▶</span>
+                    <span>
+                        <span class="btn__title">Get it on Google Play</span>
+                        <span class="btn__sub">Android App • Offline Play &amp; Haptics</span>
+                    </span>
+                </span>
+                <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        <p class="footer-note">Beat your best time, then challenge a friend.</p>
+    </main>
+</body>
+</html>
