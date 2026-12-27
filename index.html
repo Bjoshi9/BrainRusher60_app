@@ -24,6 +24,92 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link type="text/css" rel="stylesheet" href="styles.css">
 
+    <!-- Google AdSense / H5 Games Ads -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3794311092198067" crossorigin="anonymous"></script>
+    <script>
+      window.adsbygoogle = window.adsbygoogle || [];
+      var adBreak = adConfig = function(o) { adsbygoogle.push(o); };
+      adConfig({ preloadAdBreaks: 'on', sound: 'on' });
+
+      window.brainRusherH5Ads = (function() {
+        var pendingShowAdFn = null;
+        var rewardedReady = false;
+        var rewardCallback = null;
+
+        function preloadRewarded() {
+          if (typeof adBreak !== 'function') return;
+          rewardedReady = false;
+          pendingShowAdFn = null;
+          adBreak({
+            type: 'reward',
+            name: 'revive',
+            beforeReward: function(showAdFn) {
+              pendingShowAdFn = showAdFn;
+              rewardedReady = true;
+            },
+            adViewed: function() {
+              rewardedReady = false;
+              pendingShowAdFn = null;
+              if (rewardCallback) {
+                var cb = rewardCallback;
+                rewardCallback = null;
+                cb('earned');
+              }
+              preloadRewarded();
+            },
+            adDismissed: function() {
+              rewardedReady = false;
+              pendingShowAdFn = null;
+              if (rewardCallback) {
+                var cb = rewardCallback;
+                rewardCallback = null;
+                cb('dismissed');
+              }
+              preloadRewarded();
+            },
+            adBreakDone: function(placementInfo) {
+              if (placementInfo && placementInfo.breakStatus === 'notShown') {
+                rewardedReady = false;
+                pendingShowAdFn = null;
+                if (rewardCallback) {
+                  var cb = rewardCallback;
+                  rewardCallback = null;
+                  cb('not_available');
+                }
+              }
+            }
+          });
+        }
+
+        preloadRewarded();
+
+        return {
+          isRewardedReady: function() {
+            return rewardedReady && typeof pendingShowAdFn === 'function';
+          },
+          showRewarded: function(onResult) {
+            if (!rewardedReady || typeof pendingShowAdFn !== 'function') {
+              onResult('not_available');
+              return;
+            }
+            rewardCallback = onResult;
+            var fn = pendingShowAdFn;
+            pendingShowAdFn = null;
+            rewardedReady = false;
+            fn();
+          },
+          showInterstitial: function(name) {
+            if (typeof adBreak !== 'function') return false;
+            adBreak({
+              type: 'next',
+              name: name || 'run_end'
+            });
+            return true;
+          }
+        };
+      })();
+    </script>
+
     <!-- Structured Data (AEO / GEO) -->
     <script type="application/ld+json">
     {
