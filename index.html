@@ -55,7 +55,11 @@
                 rewardCallback = null;
                 cb('earned');
               }
-              preloadRewarded();
+              window.addEventListener('load', function() {
+          setTimeout(function() {
+            try { preloadRewarded(); } catch (e) {}
+          }, 0);
+        });
             },
             adDismissed: function() {
               rewardedReady = false;
@@ -65,7 +69,11 @@
                 rewardCallback = null;
                 cb('dismissed');
               }
-              preloadRewarded();
+              window.addEventListener('load', function() {
+          setTimeout(function() {
+            try { preloadRewarded(); } catch (e) {}
+          }, 0);
+        });
             },
             adBreakDone: function(placementInfo) {
               if (placementInfo && placementInfo.breakStatus === 'notShown') {
@@ -81,7 +89,11 @@
           });
         }
 
-        preloadRewarded();
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            try { preloadRewarded(); } catch (e) {}
+          }, 0);
+        });
 
         return {
           isRewardedReady: function() {
